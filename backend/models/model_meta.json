@@ -1,0 +1,142 @@
+{
+  "model_name": "TrafficAI Smart City Flow Predictor",
+  "model_version": "v1.0.0",
+  "is_trained": true,
+  "status": "Ready",
+  "classifier_algorithm": "RandomForestClassifier(n_estimators=120, max_depth=16)",
+  "regressor_algorithm": "RandomForestRegressor(n_estimators=120, max_depth=16)",
+  "training_date": "2026-09-17T17:16:43.721685+00:00",
+  "dataset_samples": 7500,
+  "features_list": [
+    "source",
+    "destination",
+    "distance_km",
+    "time",
+    "day_of_week",
+    "is_weekend",
+    "weather",
+    "temperature",
+    "rainfall",
+    "traffic_volume",
+    "average_speed",
+    "road_type",
+    "lanes",
+    "road_condition",
+    "accident_indicator"
+  ],
+  "classification_metrics": {
+    "accuracy": 0.9413,
+    "precision_macro": 0.9318,
+    "recall_macro": 0.9194,
+    "f1_macro": 0.925,
+    "confusion_matrix": [
+      [
+        752,
+        15,
+        0,
+        0
+      ],
+      [
+        19,
+        276,
+        18,
+        0
+      ],
+      [
+        2,
+        12,
+        253,
+        5
+      ],
+      [
+        1,
+        0,
+        16,
+        131
+      ]
+    ],
+    "classes": [
+      "LOW",
+      "MODERATE",
+      "HIGH",
+      "SEVERE"
+    ]
+  },
+  "regression_metrics": {
+    "mae": 0.82,
+    "mse": 1.97,
+    "rmse": 1.4,
+    "r2_score": 0.9969
+  },
+  "feature_importances": [
+    {
+      "feature": "average_speed",
+      "importance": 0.746915464442695
+    },
+    {
+      "feature": "distance_km",
+      "importance": 0.2112847492106107
+    },
+    {
+      "feature": "road_type_Arterial",
+      "importance": 0.011201750440507568
+    },
+    {
+      "feature": "traffic_volume",
+      "importance": 0.008742189222260287
+    },
+    {
+      "feature": "source_Saket",
+      "importance": 0.0033334920358399256
+    },
+    {
+      "feature": "destination_Ghaziabad",
+      "importance": 0.0028055217135966324
+    },
+    {
+      "feature": "lanes",
+      "importance": 0.0019374157732210634
+    },
+    {
+      "feature": "source_Delhi Cantt",
+      "importance": 0.0019210017378056457
+    },
+    {
+      "feature": "destination_Noida Sector 18",
+      "importance": 0.001524678994699943
+    },
+    {
+      "feature": "destination_Noida Sector 62",
+      "importance": 0.0011592432699180806
+    },
+    {
+      "feature": "source_Connaught Place",
+      "importance": 0.001019121988309462
+    },
+    {
+      "feature": "temperature",
+      "importance": 0.0007734925117346501
+    },
+    {
+      "feature": "destination_Lajpat Nagar",
+      "importance": 0.000601359822966917
+    },
+    {
+      "feature": "cos_hour",
+      "importance": 0.0005988672488137352
+    },
+    {
+      "feature": "sin_hour",
+      "importance": 0.0005429783348981325
+    }
+  ],
+  "pipeline_steps": [
+    "1. Real-World Urban Traffic Dataset Ingestion",
+    "2. Data Cleaning & Missing Value Imputation",
+    "3. Cyclic Hour (sin/cos) & Day of Week Temporal Encoding",
+    "4. Multi-Category One-Hot Encoding (Weather, Road Type, Condition, Route)",
+    "5. Robust Standard Scaling of Telemetry Features",
+    "6. Random Forest Congestion Classification (LOW, MODERATE, HIGH, SEVERE)",
+    "7. Random Forest Travel Time Regression (Minutes & Expected Delay)"
+  ]
+}
